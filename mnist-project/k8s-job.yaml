@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mnist-training-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: mnist-trainer
+        image: docker.io/beeyoncaz/mnist-classifier:latest
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+            nvidia.com/gpu: "1"
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+            nvidia.com/gpu: "1"
+        command: ["python", "src/train.py", "10"]
+
